@@ -239,6 +239,8 @@ def service_page(svc):
         exs.append('        <a class="ex" href="%s"%s><img src="../%s" alt="%s" loading="lazy"><div><span class="tag">%s</span><h3>%s</h3><p>%s</p></div></a>'
                    % (href, ext, img, esc(title), esc(tag), esc(title), esc(text)))
     faq = "\n".join('        <details class="qa"><summary><h3>%s</h3></summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in svc["faq"])
+    rel = [a for a in ARTICLES if a["service"] == slug]
+    related = "".join('\n  <section class="sec">\n    <div class="wrap">\n      <h2 class="display">اقرأوا أيضاً</h2>\n      <p><a class="svc-more" href="../blog/%s/">%s ←</a></p>\n    </div>\n  </section>' % (a["slug"], html.escape(a["h1"])) for a in rel)
     others = "\n".join('        <a href="../%s/">%s</a>' % (o["slug"], esc(o["name"])) for o in SERVICES if o["slug"] != slug)
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -334,6 +336,7 @@ def service_page(svc):
     </div>
   </section>
 
+{related}
   <section class="sec band tint">
     <div class="wrap">
       <h2 class="display">خدمات أخرى</h2>
@@ -384,8 +387,279 @@ def build_services():
         write(svc["slug"] + "/index.html", service_page(svc))
 
 
+# ------------------------------------------------------------------ articles
+FACTORS_SVG = """<svg viewBox="0 0 720 430" role="img" aria-labelledby="fx-t" style="width:100%;height:auto;display:block">
+<title id="fx-t">سبعة عوامل تحدد سعر إدارة صفحات السوشال ميديا</title>
+<rect width="720" height="430" rx="24" fill="#EDE9DD"/>
+<g font-family="IBM Plex Sans Arabic, sans-serif" text-anchor="middle">
+<circle cx="360" cy="215" r="78" fill="#44413C"/>
+<text x="360" y="208" fill="#fff" font-size="21" font-weight="700">سعر الإدارة</text>
+<text x="360" y="236" fill="#EDE9DD" font-size="16">الشهرية</text>
+{nodes}
+</g></svg>"""
+
+
+def factors_svg(labels):
+    import math
+    out = []
+    cx, cy, rx, ry = 360, 215, 255, 160
+    for i, lab in enumerate(labels):
+        a = -math.pi / 2 + i * 2 * math.pi / len(labels)
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        lx, ly = cx + 82 * math.cos(a), cy + 82 * math.sin(a)
+        col = "#A3B18A" if i % 2 == 0 else "#A9A4C2"
+        out.append('<line x1="%.0f" y1="%.0f" x2="%.0f" y2="%.0f" stroke="%s" stroke-width="3"/>' % (lx, ly, x, y, col))
+        out.append('<rect x="%.0f" y="%.0f" width="190" height="46" rx="23" fill="#fff" stroke="%s" stroke-width="2.5"/>' % (x - 95, y - 23, col))
+        out.append('<text x="%.0f" y="%.0f" fill="#44413C" font-size="17" font-weight="600">%s</text>' % (x, y + 6, lab))
+    return FACTORS_SVG.replace("{nodes}", "\n".join(out))
+
+
+ARTICLES = [
+    {
+        "slug": "social-media-management-cost-jordan",
+        "date": "2026-12-06",
+        "title": "كم تكلفة إدارة صفحات السوشال ميديا في الأردن؟ 7 عوامل تحدد السعر | Noor",
+        "desc": "ما الذي يحدد سعر إدارة صفحات فيسبوك وإنستغرام شهرياً في الأردن والخليج؟ سبعة عوامل، والفرق بين الشركة والفريلانسر والموظف، وأسئلة تسألها قبل التعاقد.",
+        "h1": "كم تكلفة إدارة صفحات السوشال ميديا في الأردن؟ 7 عوامل تحدد السعر",
+        "service": "social-media-management",
+        "cover": ("images/sns/01.jpg", "تصميم منشور لقسم في سوبرماركت ستوب اند شوب، من محتوى نديره شهرياً"),
+        "wa": "مرحباً، قرأت مقال تكلفة إدارة السوشال ميديا وأرغب بعرض سعر لمشروعي",
+        "faq": [
+            ("هل ميزانية الإعلانات جزء من سعر إدارة الصفحة؟", "في أغلب العروض لا. أتعاب الإدارة مقابل التخطيط والتصميم والنشر والمتابعة، أما ميزانية الإعلان فتُدفع لميتا مباشرة ويُتفق عليها منفصلة."),
+            ("لماذا تختلف الأسعار كثيراً بين مسوّق وآخر؟", "لأن المقصود بكلمة «إدارة» يختلف: عدد المنشورات، ونوعها، والريلز، والرد على الرسائل، والإعلانات، والتقارير. قارنوا ما يشمله كل عرض، لا الرقم وحده."),
+            ("هل يمكن البدء بخدمة واحدة فقط؟", "نعم. يمكن البدء بالتصميم أو الريلز أو الإعلانات، ثم التوسع للإدارة الكاملة عندما تتضح النتائج."),
+        ],
+        "body": """
+<p class="lead">لا يوجد سعر واحد لإدارة صفحات السوشال ميديا. السعر يتحدد بما تشمله الإدارة فعلاً: كم منشوراً، وأي نوع من المحتوى، ومن يرد على الرسائل، وهل تدخل الإعلانات ضمنها. في هذا المقال نشرح العوامل السبعة التي تصنع الفرق، حتى تقارنوا العروض بوضوح.</p>
+
+<h2>ماذا تشمل إدارة الصفحة الشهرية عادةً؟</h2>
+<p>قبل الحديث عن السعر، اتفقوا على معنى «الإدارة». في الإدارة الكاملة تجدون غالباً:</p>
+<ul>
+<li>خطة محتوى شهرية أو أسبوعية تُعرض عليكم قبل التنفيذ.</li>
+<li>تصميم المنشورات بهوية علامتكم.</li>
+<li>ريلز وفيديوهات قصيرة.</li>
+<li>النشر المنتظم على فيسبوك وإنستغرام.</li>
+<li>الرد على الرسائل والتعليقات أو متابعتها.</li>
+<li>الإعلانات الممولة، إن كانت ضمن الاتفاق.</li>
+<li>مراجعة النتائج وتطوير الخطة.</li>
+</ul>
+<figure class="art-fig two">
+<img src="../../images/awj/medical.jpg" alt="تصميم منشور لأوج للألبسة المهنية: زي طبي" loading="lazy">
+<img src="../../images/awj/hotel.jpg" alt="تصميم منشور لأوج للألبسة المهنية: زي فنادق" loading="lazy">
+<figcaption>مثال من محتوى شهري: سلسلة منشورات لأوج تعرض زيّاً لكل قطاع، بتصميم موحّد.</figcaption>
+</figure>
+
+<h2>7 عوامل تحدد سعر إدارة السوشال ميديا</h2>
+<figure class="art-fig">{factors}
+<figcaption>كلما زاد ما تشمله الإدارة في هذه العوامل، زاد الجهد الشهري والسعر.</figcaption></figure>
+
+<h3>1. عدد المنصات</h3>
+<p>إدارة فيسبوك وإنستغرام معاً تختلف عن إضافة تيك توك أو لينكدإن أو سناب شات، لأن لكل منصة مقاسات وأسلوباً وجمهوراً.</p>
+
+<h3>2. عدد المنشورات والريلز في الشهر</h3>
+<p>هذا أكبر عامل غالباً. اسألوا عن العدد بالضبط: كم منشوراً، وكم ريلز، وكم ستوري.</p>
+
+<h3>3. نوع المحتوى</h3>
+<p>التصميم الثابت أقل جهداً من الفيديو. والفيديو قد يحتاج تصويراً في موقعكم، أو يُنتج بالذكاء الاصطناعي دون تصوير، ولكل خيار تكلفة مختلفة.</p>
+<figure class="art-fig two">
+<img src="../../images/ameed/reel-poster.jpg" alt="لقطة من إعلان بن العميد التخيّلي المُنتج بالذكاء الاصطناعي" loading="lazy">
+<img src="../../images/sns/02.jpg" alt="تصميم منشور قسم الخضار والفواكه لستوب اند شوب" loading="lazy">
+<figcaption>ريلز سينمائي بالذكاء الاصطناعي (فكرة تخيّلية من إنتاجنا) مقابل تصميم منشور ثابت: جهدان مختلفان.</figcaption>
+</figure>
+
+<h3>4. الإعلانات الممولة</h3>
+<p>إدارة الحملات على ميتا عمل مستقل: تحديد الجمهور، وتصميم الإعلان، والمتابعة والتحسين. وميزانية الإعلان نفسها تُدفع لميتا عادةً، منفصلة عن أتعاب الإدارة.</p>
+
+<h3>5. الرد على الرسائل والتعليقات</h3>
+<p>متابعة الرسائل يومياً، خاصة إذا كانت كثيرة أو تحتاج ردوداً على أسعار وطلبات، جهد إضافي يجب أن يكون واضحاً في الاتفاق.</p>
+
+<h3>6. وجود هوية بصرية جاهزة</h3>
+<p>إذا كان لديكم لوغو وألوان وخطوط واضحة، يبدأ العمل مباشرة. وإذا لم تكن موجودة، فقد تحتاجون تصميم الهوية أولاً.</p>
+
+<h3>7. السوق واللغة</h3>
+<p>المحتوى لجمهور أردني يختلف عن محتوى لجمهور سعودي أو خليجي في اللهجة والمواسم والمراجع. ومحتوى بلغتين يعني جهداً أكبر.</p>
+
+<h2>شركة تسويق أم فريلانسر أم موظف داخلي؟</h2>
+<div class="tbl"><table>
+<thead><tr><th>الخيار</th><th>متى يناسبكم</th><th>ما يجب الانتباه له</th></tr></thead>
+<tbody>
+<tr><td>موظف داخلي</td><td>محتوى يومي كثير وحاجة لوجود دائم في المكان</td><td>راتب ثابت، وقد يحتاج مصمماً أو مونتيراً إضافياً</td></tr>
+<tr><td>فريلانسر</td><td>مهمة محددة مثل تصميم أو ريلز</td><td>تأكدوا من الاستمرارية ومن يتابع الصفحة يومياً</td></tr>
+<tr><td>مسوّق أو فريق بإدارة شهرية</td><td>خطة كاملة: محتوى وتصميم وإعلانات ومتابعة</td><td>اطلبوا تفصيل ما يشمله الشهر وطريقة الموافقة والتقارير</td></tr>
+</tbody></table></div>
+
+<h2>أسئلة اسألوها قبل التعاقد</h2>
+<ul class="art-checks">
+<li>كم منشوراً وريلز وستوري في الشهر بالضبط؟</li>
+<li>هل أرى الخطة والتصاميم قبل النشر؟</li>
+<li>من يرد على الرسائل والتعليقات؟</li>
+<li>هل ميزانية الإعلانات ضمن السعر أم منفصلة؟ ومن يوافق على صرفها؟</li>
+<li>هل يوجد تقرير دوري؟ وماذا يقيس؟</li>
+<li>هل الحسابات والتصاميم تبقى ملكي إذا توقفنا؟</li>
+</ul>
+
+<h2>كيف نسعّر في Noor Creative Marketing؟</h2>
+<p>نبدأ بالتعرّف على مشروعكم وجمهوركم وما تريدون تحقيقه، ثم نقترح خطة واضحة بما تشمله. ترون الخطة والتصاميم قبل التنفيذ، ولا ننشر ولا نصرف أي ميزانية إعلانية قبل موافقتكم.</p>
+<p>تعرّفوا على تفاصيل <a href="../../social-media-management/">خدمة إدارة صفحات السوشال ميديا</a>، أو على <a href="../../meta-ads/">إعلانات ميتا</a> و<a href="../../reels/">الريلز بالذكاء الاصطناعي</a>.</p>
+""",
+    },
+]
+
+BLOG_CSS_NOTE = ""
+
+
+def article_page(a):
+    esc = html.escape
+    url = BASE + "blog/" + a["slug"] + "/"
+    wa = wa_link(a["wa"])
+    body = a["body"].replace("{factors}", factors_svg(["عدد المنصات", "عدد المنشورات والريلز", "نوع المحتوى",
+                                                       "الإعلانات الممولة", "الرد على الرسائل", "الهوية البصرية", "السوق واللغة"]))
+    cover_img, cover_alt = a["cover"]
+    ld = [
+        {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["h1"], "description": a["desc"],
+         "image": BASE + cover_img, "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "ar",
+         "mainEntityOfPage": url,
+         "author": {"@type": "Person", "name": "Noor Alsofryia", "alternateName": "نور السفرية", "sameAs": "https://www.linkedin.com/in/noor-alsofryia-202329292"},
+         "publisher": {"@type": "Organization", "@id": BASE + "#business", "name": "Noor Creative Marketing", "logo": {"@type": "ImageObject", "url": BASE + "images/logo.png"}}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "المدوّنة", "item": BASE + "blog/"},
+            {"@type": "ListItem", "position": 3, "name": a["h1"], "item": url}]},
+    ]
+    faq = "\n".join('        <details class="qa"><summary><h3>%s</h3></summary><p>%s</p></details>' % (esc(q), esc(x)) for q, x in a["faq"])
+    d = a["date"].split("-")
+    months = ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"]
+    date_ar = "%d %s %s" % (int(d[2]), months[int(d[1]) - 1], d[0])
+    return page_shell(
+        depth="../../", title=a["title"], desc=a["desc"], url=url, ld=ld, wa=wa, track=a["slug"], og_image=BASE + cover_img, og_type="article",
+        main=f"""
+  <article class="art">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="مسار التنقل"><a href="../../">الرئيسية</a> ‹ <a href="../">المدوّنة</a></nav>
+      <h1 class="display">{esc(a["h1"])}</h1>
+      <p class="byline">بقلم نور السفرية · <time datetime="{a["date"]}">{date_ar}</time></p>
+      <figure class="art-cover"><img src="../../{cover_img}" alt="{esc(cover_alt)}"></figure>
+      <div class="art-body">
+{body}
+      </div>
+      <section class="art-faq">
+        <h2>أسئلة شائعة</h2>
+        <div class="faq">
+{faq}
+        </div>
+      </section>
+      <div class="contact art-cta">
+        <div><h2 class="display">تريدون عرضاً لمشروعكم؟</h2><p>احكولنا عن مشروعكم في رسالة واتساب، ونقترح عليكم الخطة الأنسب.</p></div>
+        <a class="btn wa" href="{wa}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>راسلونا على واتساب</a>
+      </div>
+    </div>
+  </article>""")
+
+
+def blog_index():
+    esc = html.escape
+    url = BASE + "blog/"
+    cards = "\n".join(
+        '        <a class="ex" href="%s/"><img src="../%s" alt="%s" loading="lazy"><div><span class="tag">مقال</span><h3>%s</h3><p>%s</p></div></a>'
+        % (a["slug"], a["cover"][0], esc(a["cover"][1]), esc(a["h1"]), esc(a["desc"])) for a in ARTICLES)
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "مدوّنة Noor Creative Marketing", "url": url, "inLanguage": "ar",
+           "publisher": {"@id": BASE + "#business"}}]
+    return page_shell(depth="../", title="مدوّنة التسويق الرقمي والسوشال ميديا | Noor Creative Marketing",
+                      desc="مقالات عملية لأصحاب المشاريع في الأردن والخليج عن إدارة السوشال ميديا والإعلانات والمحتوى.",
+                      url=url, ld=ld, wa=wa_link("مرحباً، أرغب بالاستفسار عن خدماتكم التسويقية"), track="blog",
+                      og_image=BASE + "images/logo.png", og_type="website", main=f"""
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسار التنقل"><a href="../">الرئيسية</a> ‹ المدوّنة</nav>
+      <h1 class="display">مدوّنة التسويق الرقمي</h1>
+      <p class="lead">مقالات عملية تجيب عن أسئلة أصحاب المشاريع في الأردن والخليج.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="ex-grid">
+{cards}
+      </div>
+    </div>
+  </section>""")
+
+
+def page_shell(depth, title, desc, url, ld, wa, track, og_image, og_type, main):
+    esc = html.escape
+    return f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+{GTAG}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Noor Creative Marketing">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ar_JO">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{depth}images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{depth}assets/site.css">
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=1)}
+</script>
+</head>
+<body>
+{ICONS}
+<header class="top">
+  <div class="wrap">
+    <a class="brand-logo" href="{depth}" aria-label="Noor Creative Marketing"><img src="{depth}images/logo.png" alt="Noor Creative Marketing"></a>
+    <nav class="menu" id="menu">
+      <a href="{depth}#services">الخدمات</a>
+      <a href="{depth}#work">أعمالنا</a>
+      <a href="{depth}blog/">المدوّنة</a>
+      <a href="{depth}#faq">أسئلة شائعة</a>
+    </nav>
+    <div class="top-actions">
+      <a class="top-wa wa" href="{wa}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>واتساب</a>
+      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main>{main}
+</main>
+<footer>
+  <div class="wrap">
+    <img class="f-logo" src="{depth}images/logo.png" alt="Noor Creative Marketing">
+    <a href="{depth}links/" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px">كل روابطنا</a>
+    <small>© Noor Creative Marketing. عمّان، الأردن</small>
+  </div>
+</footer>
+<script>
+const menu = document.getElementById("menu"), burger = document.getElementById("burger");
+burger.onclick = () => {{ const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); }};
+document.addEventListener("click", e => {{
+  const a = e.target.closest("a.wa"); if (!a || !window.gtag) return;
+  const where = a.closest("header") ? "header" : (a.closest("section,article") || {{}}).className || "page";
+  gtag("event", "whatsapp_click", {{ link_location: where, page_name: "{track}", page_language: "ar" }});
+}});
+</script>
+</body>
+</html>
+"""
+
+
+def build_blog():
+    write("blog/index.html", blog_index())
+    for a in ARTICLES:
+        write("blog/%s/index.html" % a["slug"], article_page(a))
+
+
 def build_sitemap():
-    urls = ["", "en/"] + [s["slug"] + "/" for s in SERVICES] + ["awj/", "invitation/", "links/", "awj/links/"]
+    urls = ["", "en/"] + [s["slug"] + "/" for s in SERVICES] + ["blog/"] + ["blog/%s/" % a["slug"] for a in ARTICLES] + ["awj/", "invitation/", "links/", "awj/links/"]
     body = "".join("  <url><loc>%s%s</loc></url>\n" % (BASE, u) for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
@@ -393,5 +667,6 @@ def build_sitemap():
 if __name__ == "__main__":
     build_home()
     build_services()
+    build_blog()
     build_sitemap()
     print("built")
