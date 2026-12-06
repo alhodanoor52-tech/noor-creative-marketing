@@ -308,3 +308,17 @@ a.lang{display:inline-block;text-decoration:none;line-height:1.4}
 .art-faq{margin-top:48px}
 .art-faq h2{font-size:clamp(25px,2.8vw,32px);margin-bottom:16px}
 .art-cta{margin-top:48px}
+
+/* --- brand fonts on blog (Cairo headings, Tajawal body) --- */
+@font-face{font-family:"Cairo";src:url(fonts/Cairo-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Cairo";src:url(fonts/Cairo-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Bold.woff) format("woff");font-weight:700;font-display:swap}
+body.blog{font-family:"Tajawal",var(--ar-body)}
+body.blog .display,body.blog h1,body.blog h2,body.blog h3,body.blog .card h4{font-family:"Cairo",var(--ar-display);font-weight:800;letter-spacing:0}
+body.blog .art h1{line-height:1.5}
+body.blog .art-body{font-size:20px;line-height:2}
+body.blog .art-body h3{font-weight:700}
+body.blog .art-cover img{max-height:none;aspect-ratio:1200/630;object-fit:cover}
+body.blog .art-fig svg text{font-family:"Tajawal",sans-serif}

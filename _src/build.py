@@ -422,7 +422,7 @@ ARTICLES = [
         "desc": "ما الذي يحدد سعر إدارة صفحات فيسبوك وإنستغرام شهرياً في الأردن والخليج؟ سبعة عوامل، والفرق بين الشركة والفريلانسر والموظف، وأسئلة تسألها قبل التعاقد.",
         "h1": "كم تكلفة إدارة صفحات السوشال ميديا في الأردن؟ 7 عوامل تحدد السعر",
         "service": "social-media-management",
-        "cover": ("images/sns/01.jpg", "تصميم منشور لقسم في سوبرماركت ستوب اند شوب، من محتوى نديره شهرياً"),
+        "cover": ("images/blog/smm-cost-cover.jpg", "كم تكلفة إدارة صفحات السوشال ميديا في الأردن؟ 7 عوامل تحدد السعر"),
         "wa": "مرحباً، قرأت مقال تكلفة إدارة السوشال ميديا وأرغب بعرض سعر لمشروعي",
         "faq": [
             ("هل ميزانية الإعلانات جزء من سعر إدارة الصفحة؟", "في أغلب العروض لا. أتعاب الإدارة مقابل التخطيط والتصميم والنشر والمتابعة، أما ميزانية الإعلان فتُدفع لميتا مباشرة ويُتفق عليها منفصلة."),
@@ -519,7 +519,7 @@ def article_page(a):
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["h1"], "description": a["desc"],
          "image": BASE + cover_img, "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "ar",
          "mainEntityOfPage": url,
-         "author": {"@type": "Person", "name": "Noor Alsofryia", "alternateName": "نور السفرية", "sameAs": "https://www.linkedin.com/in/noor-alsofryia-202329292"},
+         "author": {"@type": "Person", "name": "Noor Alsofryia", "alternateName": "نور سمير السفرية", "sameAs": "https://www.linkedin.com/in/noor-alsofryia-202329292"},
          "publisher": {"@type": "Organization", "@id": BASE + "#business", "name": "Noor Creative Marketing", "logo": {"@type": "ImageObject", "url": BASE + "images/logo.png"}}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE},
@@ -537,7 +537,7 @@ def article_page(a):
     <div class="wrap narrow">
       <nav class="crumbs" aria-label="مسار التنقل"><a href="../../">الرئيسية</a> ‹ <a href="../">المدوّنة</a></nav>
       <h1 class="display">{esc(a["h1"])}</h1>
-      <p class="byline">بقلم نور السفرية · <time datetime="{a["date"]}">{date_ar}</time></p>
+      <p class="byline">بقلم نور سمير السفرية · <time datetime="{a["date"]}">{date_ar}</time></p>
       <figure class="art-cover"><img src="../../{cover_img}" alt="{esc(cover_alt)}"></figure>
       <div class="art-body">
 {body}
@@ -584,7 +584,7 @@ def blog_index():
   </section>""")
 
 
-def page_shell(depth, title, desc, url, ld, wa, track, og_image, og_type, main):
+def page_shell(depth, title, desc, url, ld, wa, track, og_image, og_type, main, body_class="blog"):
     esc = html.escape
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -612,7 +612,7 @@ def page_shell(depth, title, desc, url, ld, wa, track, og_image, og_type, main):
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
 </head>
-<body>
+<body class="{body_class}">
 {ICONS}
 <header class="top">
   <div class="wrap">
