@@ -1,3 +1,9 @@
+/* brand fonts: Cairo (headings), Tajawal (body) */
+@font-face{font-family:"Cairo";src:url(fonts/Cairo-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Cairo";src:url(fonts/Cairo-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Bold.woff) format("woff");font-weight:700;font-display:swap}
 :root{
   --white:#FFFFFF;
   --mist:#F3F6EE;      /* sage tint for alternating bands */
@@ -8,8 +14,8 @@
   --rule:#E2E6DA;
   --lav:#8B78C2;       /* brand lavender, used sparingly */
   --lav-tint:#EFEBF8;
-  --ar-display:"Noto Kufi Arabic",sans-serif;
-  --ar-body:"IBM Plex Sans Arabic",sans-serif;
+  --ar-display:"Cairo","Noto Kufi Arabic",sans-serif;
+  --ar-body:"Tajawal","IBM Plex Sans Arabic",sans-serif;
   --en-display:"Cormorant Garamond",serif;
   --en-body:"IBM Plex Sans",sans-serif;
 }
@@ -310,11 +316,6 @@ a.lang{display:inline-block;text-decoration:none;line-height:1.4}
 .art-cta{margin-top:48px}
 
 /* --- brand fonts on blog (Cairo headings, Tajawal body) --- */
-@font-face{font-family:"Cairo";src:url(fonts/Cairo-Bold.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:"Cairo";src:url(fonts/Cairo-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
-@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Medium.woff) format("woff");font-weight:500;font-display:swap}
-@font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Bold.woff) format("woff");font-weight:700;font-display:swap}
 body.blog{font-family:"Tajawal",var(--ar-body)}
 body.blog .display,body.blog h1,body.blog h2,body.blog h3,body.blog .card h4{font-family:"Cairo",var(--ar-display);font-weight:800;letter-spacing:0}
 body.blog .art h1{line-height:1.5}
