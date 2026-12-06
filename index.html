@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MSWQ8QN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>إدارة السوشال ميديا في الأردن والخليج | Noor Creative Marketing</title>
@@ -717,14 +724,8 @@ const WHATSAPP      = "962788218638";
 const FACEBOOK_NOOR = "https://www.facebook.com/share/1dFwd7qzp4/";
 const FACEBOOK_AWJ  = "https://www.facebook.com/share/18yCZS2t1d/";
 const FACEBOOK_SNS  = "https://www.facebook.com/profile.php?id=100089222906176";
-const GA_ID         = "";   /* معرّف Google Analytics 4 مثل G-XXXXXXX */
 /* ================================= */
 
-if (GA_ID) {
-  const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(g);
-  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
-  gtag("js", new Date()); gtag("config", GA_ID);
-}
 document.addEventListener("click", e => {
   const a = e.target.closest("a.wa"); if (!a || !window.gtag) return;
   const where = a.closest("header") ? "header" : a.closest("footer") ? "footer" : (a.closest("section") || {}).id || "page";
