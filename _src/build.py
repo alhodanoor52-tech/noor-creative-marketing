@@ -15,11 +15,12 @@ BASE = "https://alhodanoor52-tech.github.io/noor-creative-marketing/"
 WA_NUMBER = "962788218638"
 
 GTAG = """<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MSWQ8QN"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0MWS78J2BC"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-0MWS78J2BC');
 </script>"""
 
 
