@@ -63,11 +63,11 @@ html[lang="en"] .hero h1{font-size:clamp(46px,6.4vw,82px);line-height:1.02}
 
 .show{position:relative;aspect-ratio:1/1.02;border-radius:36px;background:radial-gradient(120% 90% at 70% 10%,#FFFFFF 0%,var(--mist) 55%,#E4EBD8 100%);overflow:hidden}
 .show::before{content:"";position:absolute;inset:auto -12% -30% auto;width:70%;aspect-ratio:1;border-radius:50%;background:var(--lav-tint);opacity:.9}
-.phone{position:absolute;display:block;width:41%;aspect-ratio:9/19.4;border-radius:30px;background:#1E1C1A;padding:7px;box-shadow:0 30px 60px -24px rgba(30,40,20,.55),0 0 0 1px rgba(0,0,0,.05)}
+.phone{position:absolute;display:block;width:36%;aspect-ratio:9/19.4;border-radius:30px;background:#1E1C1A;padding:7px;box-shadow:0 30px 60px -24px rgba(30,40,20,.55),0 0 0 1px rgba(0,0,0,.05)}
 .phone::before{content:"";position:absolute;top:13px;left:50%;width:30%;height:13px;margin-left:-15%;border-radius:10px;background:#1E1C1A;z-index:2}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px;background:#fff}
-.phone.p1{inset-inline-end:13%;top:9%;transform:rotate(-5deg);z-index:1}
-.phone.p2{inset-inline-start:12%;top:17%;transform:rotate(5deg);z-index:2}
+.phone.p1{inset-inline-end:14%;top:7%;transform:rotate(-5deg);z-index:1}
+.phone.p2{inset-inline-start:13%;top:13%;transform:rotate(5deg);z-index:2}
 .phone{transition:transform .35s ease}
 .phone.p1:hover{transform:rotate(-3deg) translateY(-6px)}
 .phone.p2:hover{transform:rotate(3deg) translateY(-6px)}
@@ -118,7 +118,7 @@ html[lang="en"] .svc h3{font-family:var(--en-body);font-weight:600;font-size:20p
 .case-art .mark{max-width:72%;max-height:200px;object-fit:contain}
 .case-art .mark.round{width:180px;height:180px;max-width:none;border-radius:50%;box-shadow:0 16px 40px -18px rgba(0,0,0,.45)}
 .case-art .word{font-family:var(--en-display);font-weight:700;font-size:48px;line-height:1.1;color:#fff;text-align:center}
-.case-art .phone.in-case{position:relative;inset:auto;width:min(210px,52%);transform:rotate(-3deg);margin-block:8px -90px;align-self:start}
+.case-art .phone.in-case{position:relative;inset:auto;width:min(210px,52%);transform:rotate(-3deg);margin-block:0;align-self:center}
 .case-art .phone.in-case:hover{transform:rotate(0) translateY(-4px)}
 .case-art .word.ar-w{font-family:var(--ar-display);font-weight:800;font-size:40px;line-height:1.5}
 .a-awj{background:#EDEDEA;min-height:380px}
