@@ -118,8 +118,11 @@ html[lang="en"] .svc h3{font-family:var(--en-body);font-weight:600;font-size:20p
 .case-art .mark{max-width:72%;max-height:200px;object-fit:contain}
 .case-art .mark.round{width:180px;height:180px;max-width:none;border-radius:50%;box-shadow:0 16px 40px -18px rgba(0,0,0,.45)}
 .case-art .word{font-family:var(--en-display);font-weight:700;font-size:48px;line-height:1.1;color:#fff;text-align:center}
-.case-art .phone.in-case{position:relative;inset:auto;width:min(210px,52%);transform:rotate(-3deg);margin-block:0;align-self:center}
-.case-art .phone.in-case:hover{transform:rotate(0) translateY(-4px)}
+.case-art .phone.in-case{position:relative;inset:auto;width:min(230px,56%);transform:none;margin-block:0;align-self:center;background:none;padding:0;border-radius:22px;box-shadow:0 26px 50px -22px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.case-art .phone.in-case::before{display:none}
+.case-art .phone.in-case img,.case-art .phone.in-case video{border-radius:22px}
+.case-art .phone.in-case.reel{aspect-ratio:9/16}
+.case-art .phone.in-case:hover{transform:translateY(-4px)}
 .case-art .word.ar-w{font-family:var(--ar-display);font-weight:800;font-size:40px;line-height:1.5}
 .a-awj{background:#EDEDEA;min-height:380px}
 .fan{position:relative;width:100%;height:320px}
@@ -155,7 +158,7 @@ html[lang="en"] .case h3{font-size:clamp(30px,3.2vw,40px);line-height:1.1}
 
 
 /* reel + feed */
-.case-art .phone.reel{transform:rotate(-3deg)}
+.case-art .phone.reel{transform:none}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:24px;background:#000;display:block}
 .sound{position:absolute;z-index:3;bottom:16px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
 .sound svg{width:20px;height:20px}
