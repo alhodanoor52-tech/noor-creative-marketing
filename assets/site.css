@@ -137,6 +137,7 @@ html[lang="en"] .svc h3{font-family:var(--en-body);font-weight:600;font-size:20p
 .a-ameed{background:radial-gradient(120% 90% at 50% 0%,#5A3418 0%,#24140A 60%,#140B05 100%);place-items:start center;padding-top:40px}
 .a-awjcat{background:radial-gradient(120% 90% at 50% 0%,#EFE6D6 0%,#8A6A4C 55%,#2B1D12 100%);place-items:start center;padding-top:40px}
 .a-shahwan{background:radial-gradient(120% 90% at 50% 0%,#F6F0E4 0%,#C9A27E 55%,#6B4429 100%);place-items:start center;padding-top:40px}
+.a-noor{background:radial-gradient(120% 90% at 50% 100%,#3B3470 0%,#14122B 55%,#07070F 100%);place-items:start center;padding-top:40px}
 .case-art .badge-logo.badge-plain{width:110px;padding:0;background:none;box-shadow:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
 .a-brand{background:var(--ink)}
 .case-body{padding:40px 44px;display:flex;flex-direction:column;gap:14px}
